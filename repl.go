@@ -13,12 +13,19 @@ type cliCommand struct {
 	callback    func() error
 }
 
-var cliCommands = map[string]cliCommand{
-	"exit": {
-		name:        "exit",
-		description: "Exit the Pokedex",
-		callback:    commandExit,
-	},
+func getCommands() map[string]cliCommand {
+	return map[string]cliCommand{
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    helpCommand,
+		},
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+	}
 }
 
 func cleanInput(text string) []string {
@@ -28,11 +35,7 @@ func cleanInput(text string) []string {
 
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Println("Welcome to the Pokedex!")
-	fmt.Println("Usage:")
-	for key, value := range cliCommands {
-		fmt.Printf("%s: %s\n", key, value.description)
-	}
+	cliCommands := getCommands()
 
 	for {
 		fmt.Printf("Pokedex > ")
@@ -54,7 +57,7 @@ func startRepl() {
 		}
 
 		if err := command.callback(); err != nil {
-			fmt.Printf("Error: %v", err)
+			fmt.Printf("Error: %v\n", err)
 		}
 
 		if err := scanner.Err(); err != nil {
