@@ -8,6 +8,8 @@ import (
 )
 
 func TestListLocations(t *testing.T) {
+	timeout := 5 * time.Second
+	cacheInterval := 5 * time.Second
 	t.Run("parses valid response", func(t *testing.T) {
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
@@ -21,7 +23,7 @@ func TestListLocations(t *testing.T) {
 		}))
 		defer server.Close()
 
-		client := NewClient(5 * time.Second)
+		client := NewClient(timeout, cacheInterval)
 		url := server.URL
 		resp, err := client.ListLocations(&url)
 		if err != nil {
@@ -44,7 +46,7 @@ func TestListLocations(t *testing.T) {
 		}))
 		defer server.Close()
 
-		client := NewClient(5 * time.Second)
+		client := NewClient(timeout, cacheInterval)
 		url := server.URL
 
 		if _, err := client.ListLocations(&url); err == nil {

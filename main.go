@@ -7,7 +7,9 @@ import (
 )
 
 func main() {
-	pokeClient := pokeapi.NewClient(5 * time.Second)
+	timeout := 30 * time.Second
+	cacheInterval := 30 * time.Second
+	pokeClient := pokeapi.NewClient(timeout, cacheInterval)
 	cfg := &config{
 		cliCommands: map[string]cliCommand{
 			"help": {
@@ -28,7 +30,7 @@ func main() {
 			"mapb": {
 				name:        "mapb",
 				description: "Displays the names previous of 20 location areas in the Pokemon world. Each subsequent call to map should display the previous 20 locations",
-				callback:    mapCommand,
+				callback:    mapbCommand,
 			},
 		},
 		pokeapiClient: pokeClient,
