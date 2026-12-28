@@ -3,11 +3,13 @@ package pokecache
 import (
 	"bytes"
 	"testing"
+	"time"
 )
 
 func TestPokecache(t *testing.T) {
 	t.Run("add and get", func(t *testing.T) {
-		cache := NewCache()
+		ttl := 5 * time.Second
+		cache := NewCache(ttl)
 
 		key := "https://example.com"
 		value := []byte("testdata")
@@ -28,7 +30,8 @@ func TestPokecache(t *testing.T) {
 	})
 
 	t.Run("get missing key", func(t *testing.T) {
-		cache := NewCache()
+		ttl := 5 * time.Second
+		cache := NewCache(ttl)
 
 		key := "https://example.com"
 
@@ -53,4 +56,24 @@ func TestPokecache(t *testing.T) {
 			t.Fatalf("expected error, got no error instead")
 		}
 	})
+}
+
+func TestReapLoop(t *testing.T) {
+	const baseTime = 5 * time.Millisecond
+	const waitTime = baseTime + 10*time.Millisecond
+
+	cache := NewCache(baseTime)
+	if err := cache.Add("https://example.com", []byte("testdata")); err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	if _, ok := cache.Get("https://example.com"); !ok {
+		t.Fatalf("expected to find fresh key")
+	}
+
+	time.Sleep(waitTime)
+
+	if _, ok := cache.Get("https://example.com"); ok {
+		t.Fatalf("expected key to be reaped")
+	}
 }
