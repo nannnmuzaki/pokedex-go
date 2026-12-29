@@ -2,7 +2,11 @@ package main
 
 import "fmt"
 
-func mapCommand(cfg *config) error {
+func mapCommand(cfg *config, args ...string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("map command doesn't accept argument")
+	}
+
 	locationsRes, err := cfg.pokeapiClient.ListLocations(cfg.mapNextUrl)
 
 	if err != nil {
@@ -19,7 +23,11 @@ func mapCommand(cfg *config) error {
 	return nil
 }
 
-func mapbCommand(cfg *config) error {
+func mapbCommand(cfg *config, args ...string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("mapb command doesn't accept argument")
+	}
+
 	locationsRes, err := cfg.pokeapiClient.ListLocations(cfg.mapPrevUrl)
 
 	if err != nil {

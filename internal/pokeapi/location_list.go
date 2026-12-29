@@ -17,8 +17,6 @@ func (c *Client) ListLocations(pageUrl *string) (ResShallowLocations, error) {
 	var locationsRes ResShallowLocations
 	val, exist := c.cache.Get(url)
 	if exist {
-		fmt.Println("cache hit")
-		fmt.Println(url)
 		if err := json.Unmarshal(val, &locationsRes); err != nil {
 			return ResShallowLocations{}, err
 		}
@@ -36,6 +34,10 @@ func (c *Client) ListLocations(pageUrl *string) (ResShallowLocations, error) {
 	}
 	defer res.Body.Close()
 
+	if res.StatusCode > 299 {
+		return ResShallowLocations{}, fmt.Errorf("request failed with status code: %d", res.StatusCode)
+	}
+
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
 		return ResShallowLocations{}, err
@@ -46,7 +48,5 @@ func (c *Client) ListLocations(pageUrl *string) (ResShallowLocations, error) {
 	}
 
 	c.cache.Add(url, data)
-	fmt.Println("cache miss")
-	fmt.Println(url)
 	return locationsRes, nil
 }

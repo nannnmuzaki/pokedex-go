@@ -5,7 +5,11 @@ import (
 	"os"
 )
 
-func commandExit(cfg *config) error {
+func commandExit(cfg *config, args ...string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("exit command doesn't accept argument")
+	}
+
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil

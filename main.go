@@ -32,6 +32,11 @@ func main() {
 				description: "Displays the names previous of 20 location areas in the Pokemon world. Each subsequent call to map should display the previous 20 locations",
 				callback:    mapbCommand,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Displays the names of all Pokémon found in that area.",
+				callback:    explore,
+			},
 		},
 		pokeapiClient: pokeClient,
 		mapNextUrl:    nil,

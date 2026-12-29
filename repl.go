@@ -12,7 +12,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 type config struct {
@@ -43,14 +43,15 @@ func startRepl(cfg *config) {
 			continue
 		}
 
-		cleanedInput := words[0]
-		command, ok := cliCommands[cleanedInput]
+		cleanedCommand := words[0]
+		cleanedArgs := words[1:]
+		command, ok := cliCommands[cleanedCommand]
 		if !ok {
 			fmt.Println("Unknown command")
 			continue
 		}
 
-		if err := command.callback(cfg); err != nil {
+		if err := command.callback(cfg, cleanedArgs...); err != nil {
 			fmt.Printf("Error: %v\n", err)
 		}
 	}
