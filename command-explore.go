@@ -12,10 +12,6 @@ func explore(cfg *config, args ...string) error {
 	}
 
 	areaName := args[0]
-	fmt.Println("Args: ")
-	for i, arg := range args {
-		fmt.Printf("arg[%d]: %s\n", i, arg)
-	}
 	locationRes, err := cfg.pokeapiClient.GetLocation(areaName)
 	if err != nil {
 		return err
