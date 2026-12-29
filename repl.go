@@ -20,6 +20,7 @@ type config struct {
 	pokeapiClient pokeapi.Client
 	mapNextUrl    *string
 	mapPrevUrl    *string
+	caughtPokemon map[string]pokeapi.ResPokemon
 }
 
 func cleanInput(text string) []string {

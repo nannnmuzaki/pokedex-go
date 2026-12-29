@@ -37,10 +37,16 @@ func main() {
 				description: "Displays the names of all Pokémon found in that area.",
 				callback:    explore,
 			},
+			"catch": {
+				name:        "catch",
+				description: "Catch the Pokemon you want",
+				callback:    catch,
+			},
 		},
 		pokeapiClient: pokeClient,
 		mapNextUrl:    nil,
 		mapPrevUrl:    nil,
+		caughtPokemon: map[string]pokeapi.ResPokemon{},
 	}
 
 	startRepl(cfg)
