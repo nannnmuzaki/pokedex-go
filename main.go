@@ -44,8 +44,13 @@ func main() {
 			},
 			"inspect": {
 				name:        "pikachu",
-				description: "Inspect the Pokemnon you have caught",
+				description: "Inspect the Pokemon you have caught",
 				callback:    inspect,
+			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "List all of your Pokemon that you have caught",
+				callback:    pokedex,
 			},
 		},
 		pokeapiClient: pokeClient,
