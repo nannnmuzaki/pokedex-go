@@ -42,6 +42,11 @@ func main() {
 				description: "Catch the Pokemon you want",
 				callback:    catch,
 			},
+			"inspect": {
+				name:        "pikachu",
+				description: "Inspect the Pokemnon you have caught",
+				callback:    inspect,
+			},
 		},
 		pokeapiClient: pokeClient,
 		mapNextUrl:    nil,
