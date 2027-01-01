@@ -4,11 +4,11 @@ import "fmt"
 
 func inspect(c *config, args ...string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("explore command need argument <area-name>")
+		return fmt.Errorf("inspect command need argument <area-name>")
 	}
 
 	if len(args) > 1 {
-		return fmt.Errorf("explore command only accept one argument <area-name>")
+		return fmt.Errorf("inspect command only accept one argument <area-name>")
 	}
 
 	pokemonName := args[0]
